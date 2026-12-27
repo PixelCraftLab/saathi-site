@@ -30,10 +30,10 @@
       Nothing happens without your approval.
     </p>
     <div class="actions">
-      <a class="btn" href="#run">Run it yourself</a>
-      <a class="btn ghost" href="#gate">How the approval works</a>
+      <a class="btn" href="http://127.0.0.1:8099/">Start chat</a>
+      <a class="btn ghost" href="#run">Run it first</a>
     </div>
-    <p class="note">One person per install. No sign-up. No account of ours.</p>
+    <p class="note">That opens your own copy at <code>127.0.0.1:8099</code>. If nothing loads, it is not running yet: start it, then click again.</p>
   </section>
 
   <section class="wrap" aria-label="Three things that are true">
@@ -45,33 +45,20 @@
   </section>
 
   <section class="wrap block" id="does">
-    <h2>What it does</h2>
-    <div class="grid">
-      <article>
-        <h3>Morning brief</h3>
-        <p>One message: today's calendar, the weather, and the three things still open from yesterday.</p>
-      </article>
-      <article>
-        <h3>Inbox, drafted</h3>
-        <p>The five mails that look like they need you, each with a one-line summary. A reply becomes a Gmail draft. It never sends.</p>
-      </article>
-      <article>
-        <h3>Reminders that come back</h3>
-        <p>"Remind me to chase the landlord on Friday." It remembers, nudges when it falls due, and closes when you say done.</p>
-      </article>
-      <article>
-        <h3>Travel, planned</h3>
-        <p>Route and distance, then links straight into IRCTC, Google Flights, Uber and Ola. You finish the booking yourself.</p>
-      </article>
-      <article>
-        <h3>Groceries, sorted</h3>
-        <p>Your list, grouped the way a shop is laid out, with a handoff to Zepto or Swiggy Instamart.</p>
-      </article>
-      <article>
-        <h3>Talk to it</h3>
-        <p>Voice notes both ways, and a live call in your browser. Speech recognition runs on your machine, so a call costs nothing.</p>
-      </article>
-    </div>
+    <h2>This is it running</h2>
+    <p class="body">A real conversation from the assistant on this machine, not a mock: a live weather line from Open-Meteo, a reminder it stored, and a grocery list it sorted. Calendar and mail say they are not connected because they were not.</p>
+    <figure class="shot">
+      <img src="chat.png" width="1100" height="757" alt="The Saathi chat window: a brief with weather and open reminders, a reminder saved for Friday, and a grocery list sorted by aisle." />
+      <figcaption>The browser chat, the same backend Telegram and WhatsApp use.</figcaption>
+    </figure>
+
+    <ul class="facts">
+      <li><strong>It answers with what it actually has.</strong> Weather from Open-Meteo, places from OpenStreetMap, your calendar and mail from Google when you connect them, and a plain "not connected yet" when you have not.</li>
+      <li><strong>It remembers.</strong> Reminders with real due times, nudged once, closed when you say done.</li>
+      <li><strong>It plans travel without inventing prices.</strong> Route and distance, then links into IRCTC, Google Flights, Uber and Ola.</li>
+      <li><strong>It sorts a grocery list</strong> by aisle and hands it to Zepto or Instamart. You pay there.</li>
+      <li><strong>It talks.</strong> Voice notes both ways, and a live call in the browser at <code>/call</code>.</li>
+    </ul>
   </section>
 
   <section class="wrap block" id="how">
