@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Saathi — your assistant, on your machine</title>
+<meta name="description" content="Saathi is a personal assistant that runs on your own laptop, with your own accounts. It reads your calendar and mail, keeps your reminders, and never acts without your approval." />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap head">
+  <div class="mark">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+    <span>saathi</span>
+  </div>
+  <a class="quiet" href="https://github.com/PixelCraftLab/saathi-site">This page's source</a>
+</header>
+
+<main id="main">
+
+  <section class="wrap hero">
+    <h1>Your assistant,<br />on your machine.</h1>
+    <p class="lede">
+      Saathi reads your calendar and your mail, remembers what you asked it to,
+      and plans the small things. It runs on your laptop, with your accounts.
+      Nothing happens without your approval.
+    </p>
+    <div class="actions">
+      <a class="btn" href="#run">Run it yourself</a>
+      <a class="btn ghost" href="#gate">How the approval works</a>
+    </div>
+    <p class="note">One person per install. No sign-up. No account of ours.</p>
+  </section>
+
+  <section class="wrap" aria-label="Three things that are true">
+    <div class="strip">
+      <div><strong>Runs locally</strong><span>Node on your machine. Your tokens stay in your folder.</span></div>
+      <div><strong>Approves by hand</strong><span>Every outside action waits for a tap.</span></div>
+      <div><strong>Speaks plainly</strong><span>When it does not know a price, it says so.</span></div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="does">
+    <h2>What it does</h2>
+    <div class="grid">
+      <article>
+        <h3>Morning brief</h3>
+        <p>One message: today's calendar, the weather, and the three things still open from yesterday.</p>
+      </article>
+      <article>
+        <h3>Inbox, drafted</h3>
+        <p>The five mails that look like they need you, each with a one-line summary. A reply becomes a Gmail draft. It never sends.</p>
+      </article>
+      <article>
+        <h3>Reminders that come back</h3>
+        <p>"Remind me to chase the landlord on Friday." It remembers, nudges when it falls due, and closes when you say done.</p>
+      </article>
+      <article>
+        <h3>Travel, planned</h3>
+        <p>Route and distance, then links straight into IRCTC, Google Flights, Uber and Ola. You finish the booking yourself.</p>
+      </article>
+      <article>
+        <h3>Groceries, sorted</h3>
+        <p>Your list, grouped the way a shop is laid out, with a handoff to Zepto or Swiggy Instamart.</p>
+      </article>
+      <article>
+        <h3>Talk to it</h3>
+        <p>Voice notes both ways, and a live call in your browser. Speech recognition runs on your machine, so a call costs nothing.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block" id="how">
+    <h2>How it works</h2>
+    <p class="body">You talk to it on Telegram, on WhatsApp, or on a page in your browser. Whatever comes in goes to one planner, then to one gate, and only then to your accounts.</p>
+
+    <ol class="flow">
+      <li>
+        <h3>You</h3>
+        <p>Telegram, WhatsApp, or a page in your browser. Text, voice notes, or a call.</p>
+      </li>
+      <li>
+        <h3>Planner</h3>
+        <p>Reads the request and picks tools. It can propose. It cannot execute.</p>
+      </li>
+      <li class="gate">
+        <h3>The gate</h3>
+        <p>Approve, edit or skip. Expires in thirty minutes. Runs exactly once.</p>
+      </li>
+      <li>
+        <h3>Your accounts</h3>
+        <p>Calendar, mail, and the links it hands you. Nothing else moves.</p>
+      </li>
+    </ol>
+    <p class="caption">Read-only questions are answered straight away. Anything that changes something stops at the gate.</p>
+  </section>
+
+  <section class="wrap block" id="gate">
+    <h2>The gate is the product</h2>
+    <p class="body">An assistant that can act is only as good as what stops it. Every action that touches the outside world becomes a card with three buttons. Approving runs it once, and a second tap is refused. The card expires after thirty minutes. A failure is recorded as a failure, never as done.</p>
+    <p class="body">There is no send-email function in the code. It can save a draft; you send it. Nothing books, nothing pays, nothing calls out.</p>
+  </section>
+
+  <section class="wrap block" id="cannot">
+    <h2>What it cannot do</h2>
+    <ul class="plain">
+      <li>Send mail, or a message to anyone but you.</li>
+      <li>Book a train, a flight, a table or a ride. It hands you the link.</li>
+      <li>Pay anything. There is no payment code in it.</li>
+      <li>Quote a fare or a price it does not have. It says it does not know.</li>
+      <li>Take a WhatsApp call on a test number: Meta wants a 2,000-recipient limit first.</li>
+      <li>Work for more than one person. Google's Personal mode stops at one account, and that is the whole design.</li>
+    </ul>
+  </section>
+
+  <section class="wrap block" id="run">
+    <h2>Run it yourself</h2>
+    <p class="body">Node 24 or newer. The assistant's repository is private, so the clone below only works with access to it. This page is public; the code it describes is not.</p>
+    <pre><code>git clone https://github.com/PixelCraftLab/saathi.git
+cd saathi
+npm install
+cp .env.example .env     <span class="c"># Telegram bot token + your numeric id</span>
+npm start                <span class="c"># then open 127.0.0.1:8099</span></code></pre>
+    <p class="body small">Telegram takes about five minutes and is where the approval cards land. Google, WhatsApp and voice are optional and documented in the README, in order, with times.</p>
+  </section>
+
+  <section class="wrap block" id="privacy">
+    <h2>What leaves the machine</h2>
+    <p class="body">Only what has to. Messages go to Telegram or Meta because that is the chat you chose. Calendar and mail go to Google because that is where they live. Weather and place names go to Open-Meteo and OpenStreetMap. Speech recognition runs locally. There are no analytics, no trackers, no cookies on this page, and no server of ours anywhere in the loop.</p>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Saathi · built for one person</p>
+  <p class="quiet">Private repository · no analytics · no cookies</p>
+</footer>
+</body>
+</html>
